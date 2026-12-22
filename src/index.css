@@ -1,0 +1,510 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+    --font-lcd: 'IBM Plex Mono', 'Noto Sans Bengali', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-ui);
+    background-color: #f4ede0;
+    color: #282018;
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+/* =========================================================
+   Bright, Airy, Sunlit 2011 Late-Afternoon Canvas (60fps)
+   ========================================================= */
+.sunlit-canvas {
+  background-color: #f5efe2;
+  background-image:
+    /* Warm sunlit afternoon highlight upper-left */
+    radial-gradient(
+      ellipse 64% 52% at 12% 10%,
+      rgba(255, 224, 152, 0.44) 0%,
+      rgba(255, 224, 152, 0.12) 45%,
+      transparent 75%
+    ),
+    /* Soft sunlit horizon peach warmth near bottom */
+    radial-gradient(
+      ellipse 88% 36% at 50% 96%,
+      rgba(246, 206, 152, 0.42) 0%,
+      transparent 72%
+    ),
+    /* Airy daylight sky-to-cream vertical gradient */
+    linear-gradient(
+      180deg,
+      #d8eef8 0%,
+      #eaf4f6 28%,
+      #f6f0e2 62%,
+      #f8e7cd 100%
+    );
+}
+
+/* Whisper-light archival paper grain */
+.desk-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Gentle, ultra-lightweight compositor-only ambient sky animations */
+@keyframes cloudDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(26px, 0, 0);
+  }
+}
+
+@keyframes cloudDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, 0, 0);
+  }
+}
+
+@keyframes cloudDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, 0, 0);
+  }
+}
+
+@keyframes planeBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, -5px, 0);
+  }
+}
+
+@keyframes floatMoteA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes floatMoteB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 7px, 0);
+  }
+}
+
+.cloud-drift-a {
+  animation: cloudDriftA 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cloud-drift-b {
+  animation: cloudDriftB 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cloud-drift-c {
+  animation: cloudDriftC 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.plane-bob {
+  animation: planeBob 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mote-a {
+  animation: floatMoteA 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mote-b {
+  animation: floatMoteB 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-drift-a,
+  .cloud-drift-b,
+  .cloud-drift-c,
+  .plane-bob,
+  .mote-a,
+  .mote-b {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   Sculpted 2011 Candybar Handset: TUKTAK TT-11
+   ========================================================= */
+
+/* Outer brushed warm-titanium perimeter bezel with sunlit grounded shadow */
+.phone-outer-rim {
+  border-radius: 42px 42px 50px 50px / 36px 36px 46px 46px;
+  background: linear-gradient(
+    148deg,
+    #868b95 0%,
+    #525761 18%,
+    #2f333b 48%,
+    #22252b 74%,
+    #5c616c 100%
+  );
+  box-shadow:
+    /* Crisp daylight top-left metallic catch-light */
+    inset 0 1.5px 1px rgba(255, 250, 240, 0.52),
+    inset 1.5px 0 1px rgba(255, 248, 236, 0.28),
+    inset -2px -2px 3px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(22, 24, 28, 0.85),
+    /* Warm realistic daylight grounded contact shadows */
+    0 26px 44px -12px rgba(68, 46, 22, 0.36),
+    0 12px 22px -6px rgba(68, 46, 22, 0.24),
+    0 3px 6px rgba(52, 36, 18, 0.18);
+}
+
+/* Inner satin-molded charcoal handset body */
+.phone-satin-body {
+  border-radius: 37px 37px 45px 45px / 32px 32px 41px 41px;
+  background: linear-gradient(
+    168deg,
+    #343840 0%,
+    #262930 34%,
+    #1d1f25 74%,
+    #181a1f 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 248, 236, 0.16),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.58);
+}
+
+/* Classic 2011 Brushed Metallic Screen Surround Frame */
+.phone-metallic-bezel {
+  background: linear-gradient(
+    152deg,
+    #707580 0%,
+    #494e58 24%,
+    #2d3139 58%,
+    #414650 86%,
+    #5f646e 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 249, 238, 0.38),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.65),
+    0 2px 4px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(10, 11, 14, 0.82);
+}
+
+.phone-screen-cavity {
+  background: linear-gradient(165deg, #131518 0%, #0b0c0f 100%);
+  box-shadow:
+    inset 0 2.5px 6px rgba(0, 0, 0, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 1px 0 rgba(255, 248, 235, 0.16);
+}
+
+/* Authentic Recessed Dot-Matrix Monochrome LCD */
+.lcd-font {
+  font-family: var(--font-lcd);
+  font-feature-settings: "tnum" 1;
+}
+
+.lcd-pixel-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.072) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.072) 1px, transparent 1px);
+  background-size: 2.5px 2.5px;
+}
+
+/* Subtle side-mounted SMD LED backlight bleed authentic to 2011 LCDs */
+.lcd-edge-bleed {
+  background:
+    radial-gradient(ellipse 36% 75% at 0% 48%, rgba(255, 255, 240, 0.24), transparent 75%),
+    radial-gradient(ellipse 36% 75% at 100% 48%, rgba(255, 255, 240, 0.2), transparent 75%);
+}
+
+.lcd-glass-sheen {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.07) 27%,
+    transparent 44%,
+    transparent 84%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+.lcd-ink-shadow {
+  text-shadow: 0 0.6px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   Raised Sculpted Rubberized Keypad & Metallic D-Pad Ring
+   ========================================================= */
+.rubber-key {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    #434751 0%,
+    #31353d 42%,
+    #23262d 88%,
+    #1c1e24 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 249, 238, 0.24),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.55),
+    0 3px 0 #0e1013,
+    0 4.5px 7px rgba(0, 0, 0, 0.48);
+  transition:
+    transform 60ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 60ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 120ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rubber-key:hover {
+  background: linear-gradient(
+    180deg,
+    #4b505a 0%,
+    #373b44 42%,
+    #282c33 88%,
+    #202329 100%
+  );
+}
+
+.rubber-key:active,
+.rubber-key[data-pressed='true'] {
+  transform: translateY(2.2px);
+  background: linear-gradient(180deg, #2b2e35 0%, #202227 100%);
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(0, 0, 0, 0.65),
+    0 0.5px 0 #0e1013,
+    0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* Brushed metallic sculpted 4-way navigation ring */
+.dpad-ring {
+  background: linear-gradient(
+    152deg,
+    #747984 0%,
+    #4a4f59 32%,
+    #2c2f37 72%,
+    #484d57 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 250, 240, 0.36),
+    inset 0 -2px 2.5px rgba(0, 0, 0, 0.6),
+    0 3.5px 0 #0e1013,
+    0 6px 11px rgba(0, 0, 0, 0.5);
+}
+
+.dpad-ok {
+  background: linear-gradient(175deg, #3b3f47 0%, #25282f 62%, #1d2025 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 236, 0.22),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.65),
+    0 0 0 2.5px #15171b;
+  transition: transform 60ms ease, box-shadow 60ms ease;
+}
+
+.dpad-ok:active,
+.dpad-ok[data-pressed='true'] {
+  transform: scale(0.93);
+  box-shadow:
+    inset 0 2px 3.5px rgba(0, 0, 0, 0.78),
+    0 0 0 2.5px #15171b;
+}
+
+/* =========================================================
+   2011 Pocket Ruled-Paper Memo Slip (Sunlit Stationery Pop)
+   ========================================================= */
+.memo-slip {
+  position: relative;
+  background-color: #fffaf0;
+  background-image:
+    radial-gradient(
+      ellipse 88% 72% at 14% 8%,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(253, 245, 228, 0.25) 54%,
+      transparent 82%
+    ),
+    linear-gradient(166deg, #fffdf7 0%, #faf2e2 56%, #f2e5cb 100%);
+  color: #241e18;
+  border: 1px solid rgba(145, 114, 76, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    /* Stacked stationery sheet edges */
+    0 3px 0 #ebe0c8,
+    0 4px 0 rgba(148, 118, 82, 0.28),
+    0 6px 0 #e3d5b7,
+    /* Crisp sunlit tabletop cast shadow */
+    0 22px 38px -12px rgba(82, 56, 26, 0.22),
+    0 8px 16px -6px rgba(82, 56, 26, 0.14);
+}
+
+/* Classic notebook blue horizontal ruling aligned to 26px textarea lines */
+.memo-ruled-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 25px,
+    rgba(88, 120, 152, 0.22) 25px,
+    rgba(88, 120, 152, 0.22) 26px
+  );
+  background-position: 0 2px;
+}
+
+/* Vintage brass paper clip resting on top of the memo slip */
+.brass-clip {
+  background: linear-gradient(
+    180deg,
+    #e2be76 0%,
+    #be9145 50%,
+    #936a27 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.7),
+    0 2px 5px rgba(72, 48, 20, 0.28);
+}
+
+/* Tactile Memo Slip Buttons */
+.memo-btn-ink {
+  background: linear-gradient(180deg, #322b25 0%, #201b17 100%);
+  color: #fbf2e1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.18),
+    0 2.5px 0 #100d0a,
+    0 5px 12px rgba(42, 30, 16, 0.22);
+  transition: transform 75ms ease, box-shadow 75ms ease, filter 120ms ease;
+}
+
+.memo-btn-ink:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+
+.memo-btn-ink:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0.5px 0 #100d0a;
+}
+
+.memo-btn-paper {
+  background: linear-gradient(180deg, #fffdf8 0%, #efe2c8 100%);
+  color: #2c231b;
+  border: 1px solid rgba(126, 98, 66, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 rgba(132, 104, 72, 0.38);
+  transition: transform 75ms ease, box-shadow 75ms ease, background 120ms ease;
+}
+
+.memo-btn-paper:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #f4e8d1 100%);
+}
+
+.memo-btn-paper:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(80, 62, 42, 0.22);
+}
+
+/* Sunlit Daylight Chrome Buttons (Header, Receiver Mode CTAs, Mobile Pills) */
+.tactile-btn-primary {
+  background: linear-gradient(180deg, #342d26 0%, #211c17 100%);
+  color: #fdf4e3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.18),
+    0 2.5px 0 #110d0a,
+    0 6px 14px rgba(64, 44, 20, 0.24);
+  transition: transform 75ms ease, box-shadow 75ms ease, filter 120ms ease;
+}
+
+.tactile-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.tactile-btn-primary:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.38),
+    0 0.5px 0 #110d0a;
+}
+
+.tactile-btn-secondary {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 245, 0.94) 0%,
+    rgba(243, 233, 214, 0.94) 100%
+  );
+  border: 1px solid rgba(134, 104, 70, 0.3);
+  color: #2b221a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 0 rgba(134, 104, 70, 0.28),
+    0 4px 10px rgba(84, 58, 28, 0.1);
+  transition: transform 75ms ease, box-shadow 75ms ease, border-color 120ms ease;
+}
+
+.tactile-btn-secondary:hover:not(:disabled) {
+  border-color: rgba(134, 104, 70, 0.48);
+}
+
+.tactile-btn-secondary:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: inset 0 1px 2px rgba(84, 58, 28, 0.18);
+}
+
+/* Quiet scrollbar for LCD message reader */
+.lcd-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.lcd-scroll {
+  scrollbar-width: none;
+}
+
+/* Lightweight ambient LED blink */
+@keyframes blinkLed {
+  0%, 72%, 100% {
+    opacity: 0.28;
+  }
+  82%, 92% {
+    opacity: 1;
+  }
+}
+
+.animate-led-alert {
+  animation: blinkLed 2.1s ease-in-out infinite;
+}
+
+/* Compact laptop viewport height adaptation (1366x768 with browser chrome/taskbar) */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .phone-lcd-panel {
+    height: 184px !important;
+  }
+
+  .phone-dial-key {
+    height: 33px !important;
+  }
+
+  .phone-numpad {
+    row-gap: 5px !important;
+  }
+}
